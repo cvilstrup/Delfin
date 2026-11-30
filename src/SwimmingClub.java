@@ -20,14 +20,6 @@ public class SwimmingClub {
         return members;
     }
 
-// Går igennem array listen og printer alle medlemmer i svømmeklubben
-    public void printMembers() {
-        for (Member member : members) {
-            IO.println(member);
-            IO.println();
-        }
-    }
-
 // Finder et bestemt medlem ud fra deres medlems ID
     public Member getMember(int memberID) {
         for (Member member : members) {
