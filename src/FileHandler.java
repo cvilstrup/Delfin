@@ -8,8 +8,8 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class FileHandler {
-    private static final String MEMBERS_FILE = "members.csv";
-    private static final String RESULTS_FILE = "swimresults.csv";
+    private final String MEMBERS_FILE = "members.csv";
+    private final String RESULTS_FILE = "swimresults.csv";
     private static final String SEPARATOR = ";";
 
     // Gemmer alle medlemmer og konkurrencesvømmernes resultater i hver sin fil
