@@ -192,7 +192,7 @@ public class ConsoleUI {
                 IO.println("Der eksistere ikke nogen medlemmer i svømmeklubben");
                 return;
             }
-            int typeID = readChoice("Indtast medlemmets ID eller tryk 0 for at gå tilbage");
+            int typeID = readChoice("Indtast medlemmets ID eller tryk 0 for at gå tilbage:");
             if (typeID== 0) {
                 inMenu = false;
                 continue;
@@ -205,7 +205,7 @@ public class ConsoleUI {
                 IO.println("Medlems-ID " + foundMember.getMemberID());
                 IO.println("E-mail: " + foundMember.getEmail());
                 IO.println("Medlemsstatus: " + foundMember.getMembership().getMembershipStatus());
-                String answer = IO.readln("Er du sikker på, at du vil fjerne medlemm Ja/Nej");
+                String answer = IO.readln("Er du sikker på, at du vil fjerne medlemm Ja/Nej:");
                 if(answer.equalsIgnoreCase ("Ja")){
                     swimmingClub.removeMember(foundMember);
                     IO.println();
