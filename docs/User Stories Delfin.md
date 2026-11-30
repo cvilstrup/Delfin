@@ -1,218 +1,226 @@
-# User stories (samt andre noter)
+# User stories
 
-## **Formand (Mathias)**
+## Formand
 
-US-01 – Registrering af medlemmer (Prioritet: HØJ)
+### US-01 – Registrering af medlemmer
 
 Som formand vil jeg kunne registrere nye medlemmer i systemet, så klubben kan holde styr på sine medlemmer.
 
-Acceptkriterier:
+**Acceptkriterier:**
+- Formanden kan registrere et nyt medlem med navn, fødselsdato, e-mail og password.
+- Alderen beregnes ud fra fødselsdatoen.
+- En ugyldig fødselsdato giver en fejlbesked, og formanden bliver spurgt igen.
+- Medlemmet får automatisk et unikt medlemsnummer.
+- To medlemmer kan ikke have samme e-mail.
+- Medlemmet gemmes i systemet og findes stadig, når programmet startes igen.
+- Formanden får vist en bekræftelse med medlemmets oplysninger.
 
-- Formanden kan registrere et nyt medlem med stamoplysninger, herunder navn og alder eller fødselsdato.
-
-- Medlemmet får et unikt medlemsnummer.
-
-- Medlemmet gemmes i systemet.
-
-US-02 – Registrering af medlemskab (Prioritet: HØJ)
+### US-02 – Registrering af medlemskab
 
 Som formand vil jeg kunne registrere medlemmets ønskede medlemskab, så det fremgår, hvordan medlemmet er tilknyttet klubben.
 
-Acceptkriterier:
-
+**Acceptkriterier:**
 - Medlemmet kan registreres som aktivt eller passivt.
-
-- Medlemmer kan registreres som fritids svømmere eller konkurrencesvømmere.
-
-- Junior eller senior bestemmes ud fra medlemmets alder(fødselsdato).
-
+- Medlemmet kan registreres som motionist eller konkurrencesvømmer.
+- En konkurrencesvømmer vælger en eller flere discipliner ved registreringen.
+- Junior eller senior bestemmes automatisk ud fra medlemmets alder.
+- Formanden kan senere ændre et medlem mellem aktivt og passivt.
+- Formanden kan senere ændre et medlem mellem motionist og konkurrencesvømmer, uden at medlemsnummer, status og tider går tabt.
 - Medlemskabstypen gemmes på det rigtige medlem.
 
-US-03 – Oversigt over medlemmer (Prioritet: MELLEM)
+### US-03 – Oversigt over medlemmer
 
 Som formand vil jeg kunne se en oversigt over klubbens medlemmer, så jeg nemt kan finde deres oplysninger.
 
-Acceptkriterier:
-
+**Acceptkriterier:**
 - Systemet viser alle registrerede medlemmer.
+- Oversigten viser navn, medlemsnummer, fødselsdato, medlemsstatus og medlemstype.
+- Konkurrencesvømmere vises med hold og discipliner.
+- Hvis klubben ingen medlemmer har, vises en besked om det.
 
-- Oversigten viser navn, medlemsnummer og medlemskabstype.
+### US-16 – Fjerne medlemmer
 
-**Medlemmer: (Christoffer)**
+Som formand vil jeg kunne fjerne et medlem, der har meldt sig ud, så oversigten kun viser nuværende medlemmer.
 
-US-04  - Formand (Prioritet: MELLEM-HØJ) 
+**Acceptkriterier:**
+- Formanden finder medlemmet med medlemsnummeret.
+- Formanden skal bekræfte, før medlemmet fjernes.
+- Et medlemsnummer, der ikke findes, giver en fejlbesked.
 
-Som medlem vil jeg gerne være en del af svømmeklubben Delfinens nye IT-system sådan at alt info omkring mit svømme abonnement er samlet ét sted som jeg kan tjekke når som helst
+## Medlem
 
-acceptkriterier:
+### US-04 – Se eget medlemskab
 
-- Medlem skal kunne se kunne tilgå en side hvor medlemmet kan se hvor meget de betaler i kontingent
+Som medlem vil jeg gerne være en del af svømmeklubben Delfinens nye IT-system, sådan at alt info omkring mit svømmeabonnement er samlet ét sted, som jeg kan tjekke når som helst.
 
-- Medlem skal kunen se hvornår abonnementsbetalingen fonyes
+**Acceptkriterier:**
+- Medlemmet logger ind med sin e-mail og sit password.
+- Et forkert login giver en fejlbesked, og medlemmet kan prøve igen eller gå tilbage.
+- Medlemmet kan se, hvor meget det betaler i kontingent.
+- Medlemmet kan se sin medlemsstatus (aktiv eller passiv).
+- Medlemmet kan se, hvornår abonnementet fornyes.
+- Medlemmet kan se sin betalingsfrist.
 
-\
-\
+### US-17 – Betale kontingent
 
+Som medlem vil jeg kunne betale mit kontingent, så jeg ikke kommer i restance.
 
-**Kasserer: (Anton)**
+**Acceptkriterier:**
+- Medlemmet kan se beløbet og betalingsfristen, før det betaler.
+- Medlemmet skal bekræfte betalingen.
+- Når medlemmet har betalt, flyttes betalingsfristen ét år frem.
+- Medlemmet får en advarsel, hvis betalingsfristen er overskredet.
 
-US-05 – Beregn kontingent
+### US-18 – Se egne træningsresultater
+
+Som konkurrencesvømmer vil jeg kunne se mine egne træningstider, så jeg kan følge med i, om jeg bliver hurtigere.
+
+**Acceptkriterier:**
+- Konkurrencesvømmeren kan se sine tider fra medlemsmenuen.
+- Tiderne vises med disciplin, tid og dato.
+- Tiderne er sorteret med den hurtigste først.
+- Hvis svømmeren ingen tider har, vises en besked om det.
+
+## Kasserer
+
+### US-05 – Beregn kontingent
 
 Som kasserer vil jeg have, at systemet beregner kontingentet, så det altid er korrekt.
 
-  • Aktiv under 18 år: 1000 kr.
+**Acceptkriterier:**
+- Aktiv under 18 år: 1000 kr.
+- Aktiv fra 18 år: 1600 kr.
+- Aktiv fra 60 år: 1200 kr. (25 % rabat af seniortaksten).
+- Passiv: 500 kr., uanset alder.
+- Kontingentet følger medlemmets alder i dag, så det skifter automatisk, når medlemmet fylder 18 eller 60.
+- Kontingentet ændres med det samme, når et medlem skifter mellem aktivt og passivt.
+- Beregningen er testet med JUnit 5, også grænserne ved 18 og 60 år.
 
-  • Aktiv fra 18 år: 1600 kr.
-
-  • Aktiv over 60 år: 1200 kr.
-
-  • Passiv: 500 kr.
-
-US-06 – Forventet indtægt
+### US-06 – Forventet indtægt
 
 Som kasserer vil jeg se det samlede forventede kontingent, så jeg ved, hvad klubben får ind.
 
-  • Systemet viser summen af alle medlemmers kontingent.
+**Acceptkriterier:**
+- Kassereren skal logge ind for at se oversigten.
+- Systemet viser summen af alle medlemmers kontingent for et år.
+- Passive medlemmer tæller med 500 kr.
+- Summen passer med de nuværende takster og medlemmernes alder i dag.
 
-US07 – Restance
+### US-07 – Restance
 
 Som kasserer vil jeg se, hvilke medlemmer der er i restance, så jeg kan rykke dem.
 
-  • Listen viser kun medlemmer, der ikke har betalt.
+**Acceptkriterier:**
+- Et medlem er i restance, når betalingsfristen er overskredet.
+- Listen viser kun medlemmer i restance.
+- Listen viser navn, medlemsnummer, e-mail, beløb og betalingsfrist.
+- Hvis ingen er i restance, vises en besked om det.
+- Et medlem forsvinder fra listen, når det har betalt.
+- Listen er testet med JUnit 5.
 
-\
+## Træner
 
+### US-08 – Registrering af træningsresultater
 
-**Træner: (Mathias)**
+Som træner vil jeg kunne registrere konkurrencesvømmernes bedste træningstider, så jeg kan følge deres præstationer.
 
-US-08 – Registrering af træningsresultater (Prioritet: MELLEM)
+**Acceptkriterier:**
+- Træneren skal logge ind for at registrere tider.
+- Træneren kan vælge en konkurrencesvømmer og en af svømmerens discipliner.
+- Tiden registreres i sekunder sammen med datoen.
+- En tid på 0 eller derunder bliver afvist.
+- Bogstaver eller et disciplinnummer, der ikke findes, giver en fejlbesked og ikke et nedbrud.
+- Hvis medlemmet ikke er konkurrencesvømmer, får træneren en besked om det.
+- Den bedste tid pr. disciplin bruges i top 5.
 
-Som træner vil jeg kunne registrere konkurrence svømmernes bedste træningstider, så jeg kan følge deres præstationer.
-
-Acceptkriterier:
-
-- Træneren kan vælge en konkurrencesvømmer og disciplin.
-
-- Systemet gemmer den bedste tid og dato for hver disciplin.
-
-- Et bedre resultat kan erstatte det tidligere bedste resultat.
-
-- Systemet gemmer kun svømmerens bedste træningstid for hver disciplin.
-
-\
-\
-\
-
-
-US-09 – Registrering af stævneresultater (Prioritet: HØJ)
+### US-09 – Registrering af stævneresultater
 
 Som træner vil jeg kunne registrere svømmernes resultater fra konkurrencer, så jeg kan holde styr på deres præstationer.
 
-Acceptkriterier:
-
+**Acceptkriterier:**
 - Træneren kan vælge en konkurrencesvømmer.
-
-- Træneren kan registrere stævne, disciplin, placering og tid.
-
+- Træneren kan registrere stævnets navn, disciplin, placering og tid.
+- Placeringen skal være et positivt heltal.
 - En svømmer kan have flere stævneresultater.
+- Resultaterne gemmes på den rigtige svømmer og findes stadig, når programmet startes igen.
+- Træneren kan se en oversigt over stævneresultaterne.
 
-- Resultaterne gemmes på den rigtige svømmer.
-
-US-10 – Top 5 svømmere (Prioritet: HØJ)
+### US-10 – Top 5 svømmere
 
 Som træner vil jeg kunne se de fem bedste svømmere inden for hver svømmedisciplin, så jeg kan udvælge svømmere til konkurrencer.
 
-Acceptkriterier:
-
+**Acceptkriterier:**
 - Systemet viser top 5 for butterfly, crawl, rygcrawl og brystsvømning.
-
 - Resultaterne opdeles i juniorer og seniorer.
-
 - Svømmerne sorteres efter deres bedste træningstid, med hurtigste tid først.
-
+- Hver svømmer vises kun én gang pr. disciplin, med sin bedste tid.
 - Der vises højst fem svømmere pr. disciplin og aldersgruppe.
+- Hvis der ingen tider er i en disciplin, vises en besked om det.
 
-\
-\
-\
+## Konkurrencesvømmer
 
-
-**Konkurrencesvømmer: (Anton)**
-
-US-11 - Træner
+### US-11 – Træner
 
 Som konkurrencesvømmer vil jeg have en træner tilknyttet, så jeg ved, hvem der træner mig.
 
-  • Hver konkurrencesvømmer er registreret med én træner.
+**Acceptkriterier:**
+- Hver konkurrencesvømmer er på et hold, og hvert hold har én træner.
+- Træneren følger med, når svømmeren skifter hold.
 
-US-12 - Hold
+### US-12 – Hold
 
 Som konkurrencesvømmer vil jeg være på det rigtige hold, så jeg træner med svømmere på min alder.
 
-  • Under 18 år kommer man på ungdomsholdet.
+**Acceptkriterier:**
+- Under 18 år kommer man på ungdomsholdet.
+- Fra 18 år kommer man på seniorholdet.
+- Holdet skifter automatisk, når svømmeren fylder 18.
+- Holdet vises i oversigten over medlemmer.
 
-  • Fra 18 år kommer man på seniorholdet.
-
-US-13 – Discipliner
+### US-13 – Discipliner
 
 Som konkurrencesvømmer vil jeg være registreret med mine discipliner, så jeg kan blive udtaget i dem.
 
-  • En svømmer kan have en eller flere af disciplinerne butterfly, crawl, rygcrawl og brystsvømning.
+**Acceptkriterier:**
+- En svømmer kan have en eller flere af disciplinerne butterfly, crawl, rygcrawl og brystsvømning.
+- Den samme disciplin kan ikke tilføjes to gange.
+- Disciplinerne gemmes og findes stadig, når programmet startes igen.
 
-US-14 – Træningsresultater
+### US-14 – Træningsresultater
 
 Som konkurrencesvømmer vil jeg have min bedste træningstid registreret pr. disciplin, så træneren kan se mit niveau.
 
-  • Tid og dato gemmes for hver disciplin.
+**Acceptkriterier:**
+- Tid og dato gemmes for hver disciplin.
+- Tiderne gemmes og findes stadig, når programmet startes igen.
 
-US-15 – Stævneresultater
+### US-15 – Stævneresultater
 
 Som konkurrencesvømmer vil jeg have mine stævneresultater registreret, så de tæller med, når der udtages.
 
-  • Stævne, placering og tid gemmes.
+**Acceptkriterier:**
+- Stævne, disciplin, placering og tid gemmes.
+- Svømmeren kan have resultater fra flere stævner.
 
-\
-\
-\
+## Fælles
 
+### US-19 – Login
 
-Casen giver ikke et klart svar på det her: 
+Som formand, kasserer og træner vil jeg logge ind med e-mail og password, så kun jeg kan bruge mine funktioner.
 
-(Afklare med PO?)
+**Acceptkriterier:**
+- Hver rolle skal logge ind, før deres menu vises.
+- Et forkert login giver en fejlbesked.
+- E-mail og password står i en `.env`-fil og ikke i koden.
+- `.env` kommer ikke med på GitHub.
 
-- Det er for eksempel uklart, om medlemskontingent kan betales i rater. Altså skal medlemmer kunne betale deres årlige kontingent i flere rater, eller skal hele beløbet betales på én gang?
+### US-20 – Robust program
 
-* Hvornår skal et medlem betragtes som værende i restance? Er det efter en bestemt betalingsfrist, eller så snart kontingentet ikke er betalt?
+Som bruger vil jeg kunne taste forkert uden at programmet går ned, så jeg ikke mister det, jeg er i gang med.
 
-Vi ved ikke fra casen om:
-
-- Kontingentet skal betales den 1. januar hvert år eller om det også kan betales månedligt
-
-- Betalingsfristen afhænger af medlemmets indmeldelsesdato. 
-
-- Medlemmer først betragtes som værende i restance efter eksempelvis 14 dage.
-
-* Om de 5 bedste skal findes på baggrund af træningsresultater eller konkurrenceresultater.
-
-\
-
-
-Spørgsmål vi gerne vil have svar på:
-
--
-
-**Code review:**
-
-- Lav csv fil med medlemmer (CsvMapper og FileHandler)
-
-- Lav membership klasse (generelt måske kigge på klasser og se om nogle af dem indeholder for meget, og kan splittes op i andre klasser, undersøger single responsibility og andre forhold mellem klasser.) 
-
-- Det er vigtigt at teste restance (når vi når til det)
-
-**Ulrik**
-
-- Sammenlign tider med sig selv som medlem(konkurrencesvømmer) 
-
-- Ændrer kontingentet når man bliver over 18? (skriv evt. test til det)
-
-- Test af systemet af andre personer
+**Acceptkriterier:**
+- Bogstaver, hvor der skal stå et tal, giver en fejlbesked og et nyt forsøg.
+- En ugyldig dato giver en fejlbesked og et nyt forsøg.
+- Et medlemsnummer eller en e-mail, der ikke findes, giver en fejlbesked.
+- Hvis datafilen mangler, starter programmet med en tom klub.
+- Ugyldige linjer i datafilen springes over, og resten indlæses.
