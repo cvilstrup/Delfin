@@ -13,19 +13,19 @@ public class FileHandler {
     private static final String SEPARATOR = ";";
 
     // Gemmer alle medlemmer og konkurrencesvømmernes resultater i hver sin fil
-    public void saveAll(SwimmingClub swimmingClub) {
+    public void saveAll(SwimmingClub swimmingClub) throws IOException {
         saveMembers(swimmingClub.getMembers());
         saveSwimResults(swimmingClub.getMembers());
     }
 
     // Indlæser medlemmer først, fordi resultaterne skal kobles på de svømmere der allerede findes
-    public void loadAll(SwimmingClub swimmingClub) {
+    public void loadAll(SwimmingClub swimmingClub) throws IOException {
         loadMembers(swimmingClub);
         loadSwimResults(swimmingClub);
     }
 
     // Format: TYPE;ID;navn;fødselsdag;email;kodeord;status;fornyelsesdato;betalingsfrist;discipliner
-    private void saveMembers(List<Member> members) {
+    private void saveMembers(List<Member> members) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(MEMBERS_FILE))) {
             for (Member member : members) {
                 String type = "MEMBER";
@@ -49,13 +49,11 @@ public class FileHandler {
                         disciplines));
                 writer.newLine();
             }
-        } catch (IOException e) {
-            IO.println("Fejl: Kunne ikke gemme medlemmer: " + e.getMessage());
         }
     }
 
     // Format: medlems-ID;disciplin;tid i sekunder;dato
-    private void saveSwimResults(List<Member> members) {
+    private void saveSwimResults(List<Member> members) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(RESULTS_FILE))) {
             for (Member member : members) {
                 if (member instanceof CompetitionSwimmer swimmer) {
@@ -69,12 +67,10 @@ public class FileHandler {
                     }
                 }
             }
-        } catch (IOException e) {
-            IO.println("Fejl: Kunne ikke gemme svømmeresultater: " + e.getMessage());
         }
     }
 
-    private void loadMembers(SwimmingClub swimmingClub) {
+    private void loadMembers(SwimmingClub swimmingClub) throws IOException {
         if (!new File(MEMBERS_FILE).exists()) {
             return;
         }
@@ -89,11 +85,9 @@ public class FileHandler {
                 try {
                     swimmingClub.addMember(memberFromLine(line, swimmingClub));
                 } catch (RuntimeException e) {
-                    IO.println("Advarsel: Springer en ugyldig linje over i " + MEMBERS_FILE + ": " + line);
+                    // Springer ugyldige linjer over, så resten af filen stadig indlæses
                 }
             }
-        } catch (IOException e) {
-            IO.println("Fejl: Kunne ikke indlæse medlemmer: " + e.getMessage());
         }
     }
 
@@ -127,7 +121,7 @@ public class FileHandler {
         return member;
     }
 
-    private void loadSwimResults(SwimmingClub swimmingClub) {
+    private void loadSwimResults(SwimmingClub swimmingClub) throws IOException {
         if (!new File(RESULTS_FILE).exists()) {
             return;
         }
@@ -150,11 +144,9 @@ public class FileHandler {
                         swimmer.addSwimResult(new SwimResult(discipline, time, date));
                     }
                 } catch (RuntimeException e) {
-                    IO.println("Advarsel: Springer en ugyldig linje over i " + RESULTS_FILE + ": " + line);
+                    // Springer ugyldige linjer over, så resten af filen stadig indlæses
                 }
             }
-        } catch (IOException e) {
-            IO.println("Fejl: Kunne ikke indlæse svømmeresultater: " + e.getMessage());
         }
     }
 

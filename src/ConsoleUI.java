@@ -116,7 +116,10 @@ public class ConsoleUI {
         while (inList) {
             IO.println("=== Medlemmer ===");
             IO.println();
-            swimmingClub.printMembers();
+            for (Member member : swimmingClub.getMembers()) {
+                IO.println(member);
+                IO.println();
+            }
             IO.println();
 
             int choice = readChoice("Tast 0 for at gå tilbage: ");

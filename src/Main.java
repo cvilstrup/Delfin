@@ -25,12 +25,20 @@ void main() {
 
 // Henter gemte medlemmer og svømmeresultater fra filerne
     FileHandler fileHandler = new FileHandler();
-    fileHandler.loadAll(swimmingClub);
+    try {
+        fileHandler.loadAll(swimmingClub);
+    } catch (IOException e) {
+        IO.println("Kunne ikke indlæse data: " + e.getMessage());
+    }
 
 // Starter ConesoleUI så brugerne kan bruge vores system
 
     consoleUI.run();
 
 // Gemmer alt når brugeren vælger "Afslut"
-    fileHandler.saveAll(swimmingClub);
+    try {
+        fileHandler.saveAll(swimmingClub);
+    } catch (IOException e) {
+        IO.println("Kunne ikke gemme data: " + e.getMessage());
+    }
 }
