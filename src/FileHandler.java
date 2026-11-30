@@ -12,6 +12,13 @@ public class FileHandler {
     private final String RESULTS_FILE = "swimresults.csv";
     private static final String SEPARATOR = ";";
 
+    public FileHandler() {
+    }
+
+    public FileHandler(String members, String swimresults) {
+    }
+
+
     // Gemmer alle medlemmer og konkurrencesvømmernes resultater i hver sin fil
     public void saveAll(SwimmingClub swimmingClub) throws IOException {
         saveMembers(swimmingClub.getMembers());

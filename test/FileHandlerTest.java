@@ -6,10 +6,11 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class FileHandlerTest {
 SwimmingClub swimmingClub;
 FileHandler fileHandler;
-
     // JUnit laver en tom mappe til hver test og sletter den bagefter
     @TempDir
     Path tempDir;
@@ -19,16 +20,12 @@ FileHandler fileHandler;
         fileHandler = new FileHandler(
                 tempDir.resolve("members.csv").toString(),
                 tempDir.resolve("swimresults.csv").toString());
-        try {
-            fileHandler.loadAll(swimmingClub);
-        } catch (IOException e) {
-            IO.println("Kunne ikke indlæse data: " + e.getMessage());
-        }
+        swimmingClub = new SwimmingClub();
     }
 
     @Test
     void checkMemberInfoIsSavedAndLoadedCorrectly(){
-        Member member = new Member(
+        Member member1 = new Member(
                 "Peter Hansen",
                 LocalDate.of(2005, 5, 15),   // birthday
                 "peter@email.dk",
@@ -37,10 +34,20 @@ FileHandler fileHandler;
                 LocalDate.of(2026, 12, 31)   // memberPaymentDue
         );
 
+        swimmingClub.addMember(member1);
+
         try {
             fileHandler.saveAll(swimmingClub);
         } catch (IOException e) {
-            IO.println("Kunne ikke gemme data: " + e.getMessage());
+            throw new RuntimeException(e);
         }
+
+        try {
+            fileHandler.loadAll(swimmingClub);
+        } catch (IOException e) {
+            IO.println("Kunne ikke indlæse data: " + e.getMessage());
+        }
+        swimmingClub.getMember();
+        assertEquals();
     }
 }
