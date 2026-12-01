@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Map;
+import java.time.format.ResolverStyle;
 
 public class ConsoleUI {
 
@@ -421,7 +422,18 @@ public class ConsoleUI {
                         for (int i = 0; i < disciplines.size(); i++) {
                             IO.println((i + 1) + ". " + disciplines.get(i));
                         }
-                        int choice = Integer.parseInt(IO.readln("Vælg disciplin (nummer): "));
+                        int choice;
+
+                        while (true) {
+                            choice = readChoice("Vælg disciplin (nummer): ");
+
+                            if (choice >= 1 && choice <= disciplines.size()) {
+                                break;
+                            }
+
+                            IO.println("Ugyldigt valg. Vælg et nummer fra listen.");
+                        }
+
                         chosenDiscipline = disciplines.get(choice - 1);
                     }
 
@@ -430,7 +442,8 @@ public class ConsoleUI {
 
                     while (!validTime) {
                         try {
-                            time = Double.parseDouble(IO.readln("Indtast tid i sekunder for " + chosenDiscipline + ": "));
+                            String input = IO.readln("Indtast tid i sekunder for " + chosenDiscipline + ": ");
+                            time = Double.parseDouble(input.replace(',', '.'));
                             if(time <= 0.0){
                                 IO.println("Resultatet kan ikke være 0 eller mindre");
                             }else{
@@ -438,7 +451,7 @@ public class ConsoleUI {
                             }
 
                         } catch (NumberFormatException e) {
-                            IO.println("Ugyldigt tegn. Brug ikke bogstaver og/eller brug punktum i stedet for komma (f.eks. 25.43).");
+                            IO.println("Ugyldig tid. Indtast et tal, f.eks. 65.3 eller 65,3.");
                         }
                     }
                     SwimResult result = new SwimResult(chosenDiscipline, time, LocalDate.now());
@@ -752,7 +765,8 @@ public class ConsoleUI {
     }
 
     private LocalDate readChoiceBirthday(String message) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
 
         while (true) {
             try {
