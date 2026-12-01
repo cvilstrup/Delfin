@@ -5,6 +5,7 @@ public class CompetitionSwimmer extends Member {
     private JuniorTeam juniorTeam;
     private SeniorTeam seniorTeam;
     private ArrayList<SwimmingDiscipline> disciplines = new ArrayList<>();
+    private ArrayList<SwimResult> swimResults = new ArrayList<>();
 
     public CompetitionSwimmer(String name, LocalDate birthday, String email, String password, LocalDate renewalDate, LocalDate memberPaymentDue,
                               JuniorTeam juniorTeam, SeniorTeam seniorTeam) {
@@ -14,9 +15,10 @@ public class CompetitionSwimmer extends Member {
     }
 
     public CompetitionSwimmer(int existingMemberID, String name, LocalDate birthday, String email, String password, LocalDate renewalDate, LocalDate memberPaymentDue, MembershipStatus membershipStatus, ArrayList<SwimResult> swimResults, JuniorTeam juniorTeam, SeniorTeam seniorTeam) {
-        super(existingMemberID, name, birthday, email, password, renewalDate, memberPaymentDue, membershipStatus, swimResults);
+        super(existingMemberID, name, birthday, email, password, renewalDate, memberPaymentDue, membershipStatus);
         this.juniorTeam = juniorTeam;
         this.seniorTeam=seniorTeam;
+        this.swimResults = (swimResults != null) ? swimResults : new ArrayList<>();
     }
 
     public Team getTeam() {
@@ -24,6 +26,10 @@ public class CompetitionSwimmer extends Member {
             return juniorTeam;
         }
         return seniorTeam;
+    }
+
+    public ArrayList<SwimResult> getSwimResults() {
+        return swimResults;
     }
 
     public void addDiscipline(SwimmingDiscipline discipline) {
@@ -37,7 +43,7 @@ public class CompetitionSwimmer extends Member {
     }
 
     public void addSwimResult(SwimResult result) {
-        getSwimResults().add(result);
+        swimResults.add(result);
     }
 
     @Override
