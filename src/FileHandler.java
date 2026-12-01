@@ -8,14 +8,19 @@ import java.time.LocalDate;
 import java.util.List;
 
 public class FileHandler {
-    private final String MEMBERS_FILE = "members.csv";
-    private final String RESULTS_FILE = "swimresults.csv";
+    private final String membersFile;
+    private final String resultsFile;
     private static final String SEPARATOR = ";";
 
+    // Bruger de rigtige datafiler i projektmappen
     public FileHandler() {
+        this("members.csv", "swimresults.csv");
     }
 
-    public FileHandler(String members, String swimresults) {
+    // Bruges af tests, så de kan gemme i midlertidige filer
+    public FileHandler(String membersFile, String resultsFile) {
+        this.membersFile = membersFile;
+        this.resultsFile = resultsFile;
     }
 
 
@@ -33,7 +38,7 @@ public class FileHandler {
 
     // Format: TYPE;ID;navn;fødselsdag;email;kodeord;status;fornyelsesdato;betalingsfrist;discipliner
     private void saveMembers(List<Member> members) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(MEMBERS_FILE))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(membersFile))) {
             for (Member member : members) {
                 String type = "MEMBER";
                 String disciplines = "";
@@ -61,7 +66,7 @@ public class FileHandler {
 
     // Format: medlems-ID;disciplin;tid i sekunder;dato
     private void saveSwimResults(List<Member> members) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(RESULTS_FILE))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(resultsFile))) {
             for (Member member : members) {
                 if (member instanceof CompetitionSwimmer swimmer) {
                     for (SwimResult result : swimmer.getSwimResults()) {
@@ -78,11 +83,11 @@ public class FileHandler {
     }
 
     private void loadMembers(SwimmingClub swimmingClub) throws IOException {
-        if (!new File(MEMBERS_FILE).exists()) {
+        if (!new File(membersFile).exists()) {
             return;
         }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(MEMBERS_FILE))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(membersFile))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 // Springer tomme linjer over og fortsætter med næste linje i filen
@@ -129,11 +134,11 @@ public class FileHandler {
     }
 
     private void loadSwimResults(SwimmingClub swimmingClub) throws IOException {
-        if (!new File(RESULTS_FILE).exists()) {
+        if (!new File(resultsFile).exists()) {
             return;
         }
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(RESULTS_FILE))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(resultsFile))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 // Springer tomme linjer over og fortsætter med næste linje i filen
