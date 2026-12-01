@@ -668,8 +668,7 @@ public class ConsoleUI {
                                     foundMember.getPassword(),
                                     foundMember.getMembership().getRenewalDate(),
                                     foundMember.getMembership().getMemberPaymentDue(),
-                                    foundMember.getMembership().getMembershipStatus(),
-                                    foundMember.getSwimResults()
+                                    foundMember.getMembership().getMembershipStatus()
                             );
 
                             int index = swimmingClub.getMembers().indexOf(foundMember);
@@ -696,7 +695,7 @@ public class ConsoleUI {
                                     foundMember.getMembership().getRenewalDate(),
                                     foundMember.getMembership().getMemberPaymentDue(),
                                     foundMember.getMembership().getMembershipStatus(),
-                                    foundMember.getSwimResults(),
+                                    new ArrayList<>(),
                                     swimmingClub.getJuniorTeam(),
                                     swimmingClub.getSeniorTeam()
                             );

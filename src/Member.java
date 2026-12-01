@@ -1,8 +1,6 @@
-import java.text.Format;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.Locale;
 
 public class Member {
@@ -12,8 +10,6 @@ public class Member {
     private String email;
     private String password;
     private Membership membership;
-
-    private ArrayList<SwimResult> swimResults = new ArrayList<>();
 
     private static int nextMemberID = 1;
 
@@ -26,7 +22,7 @@ public class Member {
         this.membership = new Membership(renewalDate, memberPaymentDue, birthday);
     }
 
-    public Member(int existingMemberID, String name, LocalDate birthday, String email, String password, LocalDate renewalDate, LocalDate memberPaymentDue, MembershipStatus membershipStatus, ArrayList<SwimResult> swimResults) {
+    public Member(int existingMemberID, String name, LocalDate birthday, String email, String password, LocalDate renewalDate, LocalDate memberPaymentDue, MembershipStatus membershipStatus) {
         this.memberID = existingMemberID;
         this.name = name;
         this.birthday = birthday;
@@ -34,11 +30,6 @@ public class Member {
         this.password = password;
         this.membership = new Membership(renewalDate, memberPaymentDue, birthday);
         this.membership.setMembershipStatus(membershipStatus);
-        this.swimResults = (swimResults != null) ? swimResults : new ArrayList<>();
-    }
-
-    public ArrayList<SwimResult> getSwimResults() {
-        return swimResults;
     }
 
     public int getAge(){
