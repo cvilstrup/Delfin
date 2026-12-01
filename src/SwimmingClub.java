@@ -41,7 +41,7 @@ public class SwimmingClub {
 
     public boolean isEmailTaken(String email) {
         for (Member member : members) {
-            if (member.getEmail().equalsIgnoreCase(email)) {
+            if (email != null && member.getEmail() != null && member.getEmail().equalsIgnoreCase(email)) {
                 return true;
             }
         }
