@@ -372,7 +372,7 @@ public class ConsoleUI {
         IO.println("Fødselsdag: " + foundMember.getBirthday().format(formatter));
         IO.println("Medlemsstatus: " + foundMember.getMembership().getMembershipStatus());
         IO.println();
-        IO.println("Du betaler " + foundMember.getMembership().getMembershipFee() + " kr. i kontingent. Dit abonnement fornyes d. " + nextRenewal);
+        IO.println("Du betaler " + foundMember.getMembership().calculateMembershipFee(foundMember.getAge()) + " kr. i kontingent. Dit abonnement fornyes d. " + nextRenewal);
         IO.println("Betalingsfrist: " + foundMember.getMembership().getMemberPaymentDue().format(formatter));
 
         if (foundMember.getMembership().getMemberPaymentDue().isBefore(LocalDate.now())) {
@@ -555,7 +555,7 @@ public class ConsoleUI {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("d. MMMM yyyy", Locale.forLanguageTag("da-DK"));
 
         IO.println();
-        IO.println("Du skal betale " + foundMember.getMembership().getMembershipFee() + " kr. senest d. "
+        IO.println("Du skal betale " + foundMember.getMembership().calculateMembershipFee(foundMember.getAge()) + " kr. senest d. "
                 + foundMember.getMembership().getMemberPaymentDue().format(formatter));
         String answer = IO.readln("Vil du betale nu? (JA/NEJ): ");
 
