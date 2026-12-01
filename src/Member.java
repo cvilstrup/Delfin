@@ -76,7 +76,6 @@ public class Member {
                 Medlems-ID: %d
                 Fødselsdag: %s
                 E-mail: %s
-                Kodeord: %s
                 Status af medlemsskab: %s
                 Betalingsfrist: %s
                 Type medlem: Almindeligt medlem""",name, memberID, birthday.format(formatter), email, password, membership.getMembershipStatus(), membership.getMemberPaymentDue().format(formatter));
