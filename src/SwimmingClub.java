@@ -52,7 +52,7 @@ public class SwimmingClub {
     public int calculateRevenue(){
         int totalRevenue = 0;
         for (Member member : members){
-            totalRevenue += member.getMembership().getMembershipFee();
+            totalRevenue += member.getMembership().calculateMembershipFee(member.getAge());
         }
         return totalRevenue;
     }

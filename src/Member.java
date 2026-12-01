@@ -19,7 +19,7 @@ public class Member {
         this.birthday = birthday;
         this.email = email;
         this.password = password;
-        this.membership = new Membership(renewalDate, memberPaymentDue, birthday);
+        this.membership = new Membership(renewalDate, memberPaymentDue);
     }
 
     public Member(int existingMemberID, String name, LocalDate birthday, String email, String password, LocalDate renewalDate, LocalDate memberPaymentDue, MembershipStatus membershipStatus) {
@@ -28,7 +28,7 @@ public class Member {
         this.birthday = birthday;
         this.email = email;
         this.password = password;
-        this.membership = new Membership(renewalDate, memberPaymentDue, birthday);
+        this.membership = new Membership(renewalDate, memberPaymentDue);
         this.membership.setMembershipStatus(membershipStatus);
     }
 
