@@ -9,7 +9,10 @@ class SwimmingClubTest {
 
     @BeforeEach
     void setUp() {
-        swimmingClub = new SwimmingClub();
+        swimmingClub = new SwimmingClub(
+                new Trainer("junior@email.dk", "1234"),
+                new Trainer("senior@email.dk", "5678")
+        );
     }
 
     @Test
