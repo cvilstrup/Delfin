@@ -288,7 +288,7 @@ public class ConsoleUI {
 
                 switch (choice) {
                     case 1 -> showExpectedRevenue();
-                    case 2 -> IO.println("Vis medlemmer i restance");
+                    case 2 -> showMembersInArrears();
                     case 0 -> inMenu = false;
                     default -> IO.println("Ugyldigt valg, prøv igen");
                 }
@@ -307,6 +307,13 @@ public class ConsoleUI {
         IO.println("--- Forventet kontingent ---");
         IO.println("Antal medlemmer: " + swimmingClub.getMembers().size());
         IO.println("Samlet forventet kontingent: " + swimmingClub.calculateRevenue() + " kr.");
+    }
+
+    private void showMembersInArrears(){
+        for(Member member : swimmingClub.membersInArrea()){
+            IO.println(member);
+            IO.println();
+        }
     }
 
     // Viser medlemmets menu

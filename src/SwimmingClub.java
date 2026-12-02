@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,6 +47,16 @@ public class SwimmingClub {
             }
         }
         return false;
+    }
+
+   public ArrayList<Member> membersInArrea(){
+        ArrayList<Member> membersInArrea = new ArrayList<>();
+       for(Member member: members){
+           if (member.getMembership().getMemberPaymentDue().isBefore(LocalDate.now())){
+               membersInArrea.add(member);
+           }
+       }
+       return membersInArrea;
     }
 
 // Lægger alle medlemmers kontingent sammen og returnerer det samlede forventede beløb
