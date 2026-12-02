@@ -3,7 +3,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class TreasurerTest {
+class
+TreasurerTest {
 
     private Treasurer treasurer;
 
@@ -19,11 +20,11 @@ class TreasurerTest {
 
     @Test
     void getTreasurerEmail() {
-        assertEquals("bigbank@delfin.sk.dk",treasurer.getTreasurerEmail());
+        assertEquals("bigbank@delfin.sk.dk",treasurer.getEmail());
     }
 
     @Test
     void getTreasurerPassword() {
-        assertEquals("SkejsOp123",treasurer.getTreasurerPassword());
+        assertEquals("SkejsOp123",treasurer.getPassword());
     }
 }
