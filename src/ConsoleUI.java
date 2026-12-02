@@ -288,7 +288,7 @@ public class ConsoleUI {
 
                 switch (choice) {
                     case 1 -> showExpectedRevenue();
-                    case 2 -> IO.println("Vis medlemmer i restance");
+                    case 2 ->
                     case 0 -> inMenu = false;
                     default -> IO.println("Ugyldigt valg, prøv igen");
                 }

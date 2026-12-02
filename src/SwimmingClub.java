@@ -1,3 +1,4 @@
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,6 +47,12 @@ public class SwimmingClub {
             }
         }
         return false;
+    }
+
+   public Membership membersInRestance(){
+       for(Member member: members){
+           if (member.)
+       }
     }
 
 // Lægger alle medlemmers kontingent sammen og returnerer det samlede forventede beløb
