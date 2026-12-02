@@ -14,8 +14,7 @@ class ConsoleUITest {
     private ConsoleUI consoleUI;
     private SwimmingClub swimmingClub;
     private Chairman chairman;
-    private Trainer juniorTrainer;
-    private Trainer seniorTrainer;
+    private Trainer trainer;
     private Treasurer treasurer;
 
     //De her variabler oprettes til at programmet kan overtage tastaturen og køre uden at brugeren selv skal indtaste noget
@@ -25,15 +24,11 @@ class ConsoleUITest {
 
     @BeforeEach
     void setUp() {
-        chairman = new Chairman("denstoreformand@delfin.sk.dk", "Delfin4Ever_2026!");
-        treasurer = new Treasurer("bigbank@delfin.sk.dk", "SkejsOp123");
-
-        juniorTrainer = new Trainer("junior@email.dk", "1234");
-        seniorTrainer = new Trainer("senior@email.dk", "5678");
-
-        swimmingClub = new SwimmingClub(juniorTrainer, seniorTrainer);
-
-        consoleUI = new ConsoleUI(swimmingClub, chairman, treasurer, juniorTrainer, seniorTrainer);
+        swimmingClub = new SwimmingClub();
+        chairman = new Chairman("denstoreformand@delfin.sk.dk","Delfin4Ever_2026!");
+        treasurer = new Treasurer("bigbank@delfin.sk.dk","SkejsOp123");
+        trainer = new Trainer("sejtræner@delfin.sk.dk","RuleAndConquer_69!");
+        consoleUI = new ConsoleUI(swimmingClub, chairman,treasurer,trainer);
 
         outputStream = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outputStream));
@@ -52,7 +47,7 @@ class ConsoleUITest {
         String simulatedInput = "0\n";
         System.setIn(new ByteArrayInputStream(simulatedInput.getBytes()));
 
-        consoleUI = new ConsoleUI(swimmingClub, chairman, treasurer, juniorTrainer, seniorTrainer);
+        consoleUI = new ConsoleUI(swimmingClub, chairman, treasurer, trainer);
 
         consoleUI.run();
 
@@ -67,7 +62,7 @@ class ConsoleUITest {
 
     @Test
     void setSwimmingClub() {
-        SwimmingClub newSwimmingClub = new SwimmingClub(juniorTrainer, seniorTrainer);
+        SwimmingClub newSwimmingClub = new SwimmingClub();
 
         consoleUI.setSwimmingClub(newSwimmingClub);
 
