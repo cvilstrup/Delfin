@@ -20,11 +20,11 @@ class ChairmanTest {
 
     @Test
     void getChairmanEmail() {
-        assertEquals("denstoreformand@delfin.sk.dk",chairman.getChairmanEmail());
+        assertEquals("denstoreformand@delfin.sk.dk",chairman.getEmail());
     }
 
     @Test
     void getChairmanPassword() {
-        assertEquals("Delfin4Ever_2026!",chairman.getChairmanPassword());
+        assertEquals("Delfin4Ever_2026!",chairman.getPassword());
     }
 }
