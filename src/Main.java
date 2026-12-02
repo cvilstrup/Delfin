@@ -14,15 +14,14 @@ void main() {
     // 3. getProperty slår en nøgle op
     Chairman chairman = new Chairman(env.getProperty("CHAIRMAN_EMAIL"), env.getProperty("CHAIRMAN_PASSWORD"));
     Treasurer treasurer = new Treasurer(env.getProperty("TREASURER_EMAIL"), env.getProperty("TREASURER_PASSWORD"));
-    Trainer juniorTrainer = new Trainer(env.getProperty("JUNIOR_TRAINER_EMAIL"), env.getProperty("JUNIOR_TRAINER_PASSWORD"));
-    Trainer seniorTrainer = new Trainer(env.getProperty("SENIOR_TRAINER_EMAIL"), env.getProperty("SENIOR_TRAINER_PASSWORD"));
-
-// Her bliver svømmeklubben oprettet med træneren til begge hold
-    SwimmingClub swimmingClub = new SwimmingClub(juniorTrainer, seniorTrainer);
+    Trainer trainer = new Trainer(env.getProperty("TRAINER_EMAIL"), env.getProperty("TRAINER_PASSWORD"));
+    
+// Her bliver svømmeklubben oprettet
+    SwimmingClub swimmingClub = new SwimmingClub();;
 
 
 // Her opretter vi ConsoleUI og giver den adgang til biblioteket
-    ConsoleUI consoleUI = new ConsoleUI(swimmingClub, chairman, treasurer, juniorTrainer, seniorTrainer);
+    ConsoleUI consoleUI = new ConsoleUI(swimmingClub, chairman, treasurer, trainer);
 
 // Henter gemte medlemmer og svømmeresultater fra filerne
     FileHandler fileHandler = new FileHandler();
