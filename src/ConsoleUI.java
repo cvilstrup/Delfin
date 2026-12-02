@@ -439,6 +439,13 @@ public class ConsoleUI {
             }
 
             if (foundMember instanceof CompetitionSwimmer swimmer) {
+
+                if (swimmer.getTeam() != loggedInTeam) {
+                    IO.println(swimmer.getName() + " tilhører ikke dit hold.");
+                    inMenu = false;
+                    continue;
+                }
+
                 ArrayList<SwimmingDiscipline> disciplines = swimmer.getDisciplines();
 
                 if (disciplines.isEmpty()) {
@@ -509,7 +516,7 @@ public class ConsoleUI {
 
         for (Member member : swimmingClub.getMembers()) {
 
-            if (member instanceof CompetitionSwimmer swimmer) {
+            if (member instanceof CompetitionSwimmer swimmer && swimmer.getTeam() == loggedInTeam) {
                 ArrayList<SwimResult> results = swimmer.getSwimResults();
 
                 if (!results.isEmpty()) {
