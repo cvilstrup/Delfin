@@ -70,7 +70,7 @@ public class ConsoleUI {
         String typedEmail = IO.readln("Indtast din e-mail: ");
         String typedPassword = IO.readln("Indtast din adgangskode: ");
 
-        if (typedEmail.equalsIgnoreCase(chairman.getChairmanEmail()) && typedPassword.equals(chairman.getChairmanPassword())) {
+        if (typedEmail.equalsIgnoreCase(chairman.getEmail()) && typedPassword.equals(chairman.getPassword())) {
 
             IO.println();
             IO.println("Velkommen, " + chairman.getName() + "😁");
@@ -230,7 +230,7 @@ public class ConsoleUI {
             String typedEmail = IO.readln("Indtast din e-mail: ");
             String typedPassword = IO.readln("Indtast din adgangskode: ");
 
-        if (typedEmail.equalsIgnoreCase(trainer.getTrainerEmail()) && typedPassword.equals(trainer.getTrainerPassword())){
+        if (typedEmail.equalsIgnoreCase(trainer.getEmail()) && typedPassword.equals(trainer.getPassword())){
 
             IO.println();
             IO.println("Velkommen, " + trainer.getName() + "😁");
@@ -268,7 +268,7 @@ public class ConsoleUI {
         String typedEmail = IO.readln("Indtast din e-mail: ");
         String typedPassword = IO.readln("Indtast din adgangskode: ");
 
-        if (typedEmail.equalsIgnoreCase(treasurer.getTreasurerEmail()) && typedPassword.equals(treasurer.getTreasurerPassword())) {
+        if (typedEmail.equalsIgnoreCase(treasurer.getEmail()) && typedPassword.equals(treasurer.getPassword())) {
 
             IO.println();
             IO.println("Velkommen, " + treasurer.getName() + "😁");
