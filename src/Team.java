@@ -1,12 +1,13 @@
-import java.time.LocalDate;
-import java.time.Period;
-
 public abstract class Team {
     private String name;
-    Trainer trainer;
+    private Trainer trainer;
 
-    Team(Trainer trainer, String name){
-        this.trainer=trainer;
-        this.name=name;
+    Team(Trainer trainer, String name) {
+        this.trainer = trainer;
+        this.name = name;
+    }
+
+    public Trainer getTrainer() {
+        return trainer;
     }
 }

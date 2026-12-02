@@ -13,15 +13,18 @@ public class ConsoleUI {
     private SwimmingClub swimmingClub;
     private Chairman chairman;
     private Treasurer treasurer;
-    private Trainer trainer;
+    private Trainer juniorTrainer;
+    private Trainer seniorTrainer;
+    private Team loggedInTeam;
     Member member;
 
     // Tilføjer swimmingClub til konstruktøren
-    public ConsoleUI(SwimmingClub swimmingClub, Chairman chairman, Treasurer treasurer, Trainer trainer) {
+    public ConsoleUI(SwimmingClub swimmingClub, Chairman chairman, Treasurer treasurer, Trainer juniorTrainer, Trainer seniorTrainer) {
         this.swimmingClub = swimmingClub;
         this.chairman = chairman;
         this.treasurer = treasurer;
-        this.trainer = trainer;
+        this.juniorTrainer = juniorTrainer;
+        this.seniorTrainer = seniorTrainer;
     }
 
     // Starter ConsoleUI
@@ -230,10 +233,33 @@ public class ConsoleUI {
             String typedEmail = IO.readln("Indtast din e-mail: ");
             String typedPassword = IO.readln("Indtast din adgangskode: ");
 
-        if (typedEmail.equalsIgnoreCase(trainer.getEmail()) && typedPassword.equals(trainer.getPassword())){
+        Trainer loggedInTrainer = null;
+        String teamName = "";
+
+        if (typedEmail.equalsIgnoreCase(juniorTrainer.getEmail())
+                && typedPassword.equals(juniorTrainer.getPassword())) {
+
+            loggedInTrainer = juniorTrainer;
+            loggedInTeam = swimmingClub.getJuniorTeam();
+            teamName = "Juniorhold";
+
+        } else if (typedEmail.equalsIgnoreCase(seniorTrainer.getEmail())
+                && typedPassword.equals(seniorTrainer.getPassword())) {
+
+            loggedInTrainer = seniorTrainer;
+            loggedInTeam = swimmingClub.getSeniorTeam();
+            teamName = "Seniorhold";
+        }
+
+        if (loggedInTrainer == null) {
+            IO.println();
+            IO.println("Forkert e-mail eller adgangskode. Prøv igen.");
+            IO.println();
+            return;
+        }
 
             IO.println();
-            IO.println("Velkommen, " + trainer.getName() + "😁");
+        IO.println("Velkommen, " + loggedInTrainer.getName() + " (" + teamName + ") 😁");
 
             boolean inMenu = true;
 
@@ -814,4 +840,4 @@ public class ConsoleUI {
     public void setSwimmingClub(SwimmingClub swimmingClub) {
         this.swimmingClub = swimmingClub;
     }
-}
+    }
