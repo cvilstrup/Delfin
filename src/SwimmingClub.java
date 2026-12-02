@@ -3,11 +3,16 @@ import java.util.List;
 
 public class SwimmingClub {
 
-    private JuniorTeam juniorTeam = new JuniorTeam(new Trainer(), "Juniorhold");
-    private SeniorTeam seniorTeam = new SeniorTeam(new Trainer(), "Seniorhold");
+    private JuniorTeam juniorTeam;
+    private SeniorTeam seniorTeam;
 
 // Opretter ArrayLists til at holde styr på swømmeklubbens medlemmer ...
     private List<Member> members = new ArrayList<>();
+
+    public SwimmingClub(Trainer juniorTrainer, Trainer seniorTrainer) {
+        this.juniorTeam = new JuniorTeam(juniorTrainer, "Juniorhold");
+        this.seniorTeam = new SeniorTeam(seniorTrainer, "Seniorhold");
+    }
 
 // Tilføjer et medlem til svømmeklubbens liste over medlemmer
     public void addMember(Member member) {
