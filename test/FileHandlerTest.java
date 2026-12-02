@@ -22,7 +22,10 @@ class FileHandlerTest {
         fileHandler = new FileHandler(
                 tempDir.resolve("members.csv").toString(),
                 tempDir.resolve("swimresults.csv").toString());
-        swimmingClub = new SwimmingClub();
+        swimmingClub = new SwimmingClub(
+                new Trainer("junior@email.dk", "1234"),
+                new Trainer("senior@email.dk", "5678")
+        );
     }
 
     @Test
@@ -39,7 +42,10 @@ class FileHandlerTest {
         swimmingClub.addMember(member1);
         fileHandler.saveAll(swimmingClub);
 
-        SwimmingClub loadedClub = new SwimmingClub();
+        SwimmingClub loadedClub = new SwimmingClub(
+                new Trainer("junior@email.dk", "1234"),
+                new Trainer("senior@email.dk", "5678")
+        );
         fileHandler.loadAll(loadedClub);
         Member loaded = loadedClub.getMember(member1.getMemberID());
 
@@ -73,7 +79,10 @@ class FileHandlerTest {
         swimmingClub.addMember(swimmer);
         fileHandler.saveAll(swimmingClub);
 
-        SwimmingClub loadedClub = new SwimmingClub();
+        SwimmingClub loadedClub = new SwimmingClub(
+                new Trainer("junior@email.dk", "1234"),
+                new Trainer("senior@email.dk", "5678")
+        );
         fileHandler.loadAll(loadedClub);
         Member loaded = loadedClub.getMember(swimmer.getMemberID());
 
