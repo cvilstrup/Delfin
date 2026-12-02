@@ -286,7 +286,6 @@ public class ConsoleUI {
                 }
             }
         }
-    }
 
     // Viser kassererens menu
     private void treasurerMenu() {
