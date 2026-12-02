@@ -49,10 +49,14 @@ public class SwimmingClub {
         return false;
     }
 
-   public Membership membersInRestance(){
+   public ArrayList<Member> membersInArrea(){
+        ArrayList<Member> membersInArrea = new ArrayList<>();
        for(Member member: members){
-           if (member.)
+           if (member.getMembership().getMemberPaymentDue().isBefore(LocalDate.now())){
+               membersInArrea.add(member);
+           }
        }
+       return membersInArrea;
     }
 
 // Lægger alle medlemmers kontingent sammen og returnerer det samlede forventede beløb
