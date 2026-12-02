@@ -73,7 +73,7 @@ public class ConsoleUI {
         String typedEmail = IO.readln("Indtast din e-mail: ");
         String typedPassword = IO.readln("Indtast din adgangskode: ");
 
-        if (typedEmail.equalsIgnoreCase(chairman.getChairmanEmail()) && typedPassword.equals(chairman.getChairmanPassword())) {
+        if (typedEmail.equalsIgnoreCase(chairman.getEmail()) && typedPassword.equals(chairman.getPassword())) {
 
             IO.println();
             IO.println("Velkommen, " + chairman.getName() + "😁");
@@ -259,6 +259,7 @@ public class ConsoleUI {
                 IO.println();
                 return;
             }
+        if (typedEmail.equalsIgnoreCase(trainer.getEmail()) && typedPassword.equals(trainer.getPassword())){
 
             IO.println();
             IO.println("Velkommen, " + loggedInTrainer.getName() + " (" + teamName + ") 😁");
@@ -295,7 +296,7 @@ private void treasurerMenu() {
     String typedEmail = IO.readln("Indtast din e-mail: ");
     String typedPassword = IO.readln("Indtast din adgangskode: ");
 
-    if (typedEmail.equalsIgnoreCase(treasurer.getTreasurerEmail()) && typedPassword.equals(treasurer.getTreasurerPassword())) {
+        if (typedEmail.equalsIgnoreCase(treasurer.getEmail()) && typedPassword.equals(treasurer.getPassword())) {
 
         IO.println();
         IO.println("Velkommen, " + treasurer.getName() + "😁");
@@ -313,11 +314,12 @@ private void treasurerMenu() {
 
             int choice = readChoice("Vælg handling: ");
 
-            switch (choice) {
-                case 1 -> showExpectedRevenue();
-                case 2 -> IO.println("Vis medlemmer i restance");
-                case 0 -> inMenu = false;
-                default -> IO.println("Ugyldigt valg, prøv igen");
+                switch (choice) {
+                    case 1 -> showExpectedRevenue();
+                    case 2 -> showMembersInArrears();
+                    case 0 -> inMenu = false;
+                    default -> IO.println("Ugyldigt valg, prøv igen");
+                }
             }
         }
 
@@ -335,6 +337,15 @@ private void showExpectedRevenue() {
     IO.println("Antal medlemmer: " + swimmingClub.getMembers().size());
     IO.println("Samlet forventet kontingent: " + swimmingClub.calculateRevenue() + " kr.");
 }
+    private void showMembersInArrears(){
+        for(Member member : swimmingClub.membersInArrea()){
+            IO.println(member);
+            IO.println();
+        }
+    }
+
+    // Viser medlemmets menu
+    private void memberMenu() {
 
 // Viser medlemmets menu
 private void memberMenu() {
