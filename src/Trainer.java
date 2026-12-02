@@ -1,7 +1,4 @@
-public class Trainer {
-    private String name = "Hr. Trænermand";
-    private String trainerEmail;
-    private String trainerPassword;
+public class Trainer extends Employee {
 
     Trainer(String trainerEmail, String trainerPassword){
         this.trainerEmail=trainerEmail;
@@ -18,5 +15,12 @@ public class Trainer {
 
     public String getTrainerPassword() {
         return trainerPassword;
+    Trainer(String trainerEmail, String trainerPassword) {
+        super("Hr. Trænermand", trainerEmail, trainerPassword);
+    }
+
+    // Bruges af holdene i SwimmingClub, som ikke har et login
+    Trainer() {
+        this(null, null);
     }
 }
