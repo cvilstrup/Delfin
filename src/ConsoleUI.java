@@ -1,10 +1,7 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.Comparator;
-import java.util.Locale;
-import java.util.ArrayList;
-import java.util.Map;
+import java.util.*;
 import java.time.format.ResolverStyle;
 
 public class ConsoleUI {
@@ -424,14 +421,9 @@ public class ConsoleUI {
                 continue;
             }
 
-            Member foundMember = null;
+            Member foundMember;
 
-            for (Member member : swimmingClub.getMembers()) {
-                if (typedEmail.equalsIgnoreCase(member.getEmail())) {
-                    foundMember = member;
-                    break;
-                }
-            }
+            foundMember = swimmingClub.findMemberByEmail(typedEmail);
 
             if (foundMember == null) {
                 IO.println("Intet medlem fundet med e-mailen: " + typedEmail + ". Prøv igen.\n");
@@ -545,53 +537,27 @@ public class ConsoleUI {
         IO.println("--- Delfinens Top 5 resultater ---");
 
         IO.println("\n--- Delfinens Juniorhold ---");
-        printTop5ForTeam(true);
+        printTop5ForTeam(swimmingClub.getJuniorTeam());
 
         IO.println("\n--- Delfinens Seniorhold ---");
-        printTop5ForTeam(false);
+        printTop5ForTeam(swimmingClub.getSeniorTeam());
 
         IO.println();
     }
 
-    private void printTop5ForTeam(boolean isJunior) {
+    private void printTop5ForTeam(Team team) {
         boolean anyResultsFound = false;
 
         for (SwimmingDiscipline discipline : SwimmingDiscipline.values()) {
-            ArrayList<Map.Entry<CompetitionSwimmer, SwimResult>> bestInDiscipline = new ArrayList<>();
+            List<Map.Entry<CompetitionSwimmer, SwimResult>> top5 = swimmingClub.getTop5ForDiscipline(team, discipline);
 
-            for (Member member : swimmingClub.getMembers()) {
-                if (member instanceof CompetitionSwimmer swimmer) {
-                    boolean swimmerIsJunior = swimmer.getTeam() instanceof JuniorTeam;
-                    if (swimmerIsJunior != isJunior) {
-                        continue;
-                    }
-
-                    SwimResult bestResult = null;
-
-                    for (SwimResult result : swimmer.getSwimResults()) {
-                        if (result.getDiscipline() == discipline) {
-                            if (bestResult == null || result.getTimeInSeconds() < bestResult.getTimeInSeconds()) {
-                                bestResult = result;
-                            }
-                        }
-                    }
-
-                    if (bestResult != null) {
-                        bestInDiscipline.add(Map.entry(swimmer, bestResult));
-                    }
-                }
-            }
-
-            if (!bestInDiscipline.isEmpty()) {
+            if (!top5.isEmpty()) {
                 anyResultsFound = true;
                 IO.println("\nDisciplin: " + discipline);
 
-                bestInDiscipline.sort(Comparator.comparingDouble(entry -> entry.getValue().getTimeInSeconds()));
-
-                int limit = Math.min(5, bestInDiscipline.size());
-                for (int i = 0; i < limit; i++) {
-                    CompetitionSwimmer swimmer = bestInDiscipline.get(i).getKey();
-                    SwimResult result = bestInDiscipline.get(i).getValue();
+                for (int i = 0; i < top5.size(); i++) {
+                    CompetitionSwimmer swimmer = top5.get(i).getKey();
+                    SwimResult result = top5.get(i).getValue();
 
                     IO.println((i + 1) + ". " + swimmer.getName() + " - " + result.getTimeInSeconds() + " sek. (" + result.getDate() + ")");
                 }
@@ -646,59 +612,47 @@ public class ConsoleUI {
         }
     }
 
-    private void editMembershipStatus(){
+    private void editMembershipStatus() {
+        if (swimmingClub.getMembers().isEmpty()) {
+            IO.println();
+            IO.println("Der eksisterer ingen medlemmer i svømmeklubben (endnu)");
+            IO.println();
+            return;
+        }
+
         boolean inMenu = true;
 
         while (inMenu) {
             String typedEmail = IO.readln("Indtast medlemmets e-mail: ");
-
-            Member foundMember = null;
-
-            for (Member member : swimmingClub.getMembers()) {
-                if (typedEmail.equalsIgnoreCase(member.getEmail())) {
-                    foundMember = member;
-                    break;
-                }
-            }
+            Member foundMember = swimmingClub.findMemberByEmail(typedEmail);
 
             if (foundMember != null) {
                 IO.println();
                 IO.println("Du er nu logget ind som: " + foundMember.getName());
-                IO.println(foundMember.getName() + " har et " + 	foundMember.getMembership().getMembershipStatus() + " medlemskab");
+                IO.println(foundMember.getName() + " har et " + foundMember.getMembership().getMembershipStatus() + " medlemskab");
+
                 MembershipStatus newMembershipStatus = readNewMembershipStatusChoice();
 
-                if(newMembershipStatus == null) {
+                if (newMembershipStatus == null) {
                     IO.println("Fejl: Det var ikke muligt at ændre medlemsskabet");
-
-                }else{
+                } else {
                     foundMember.getMembership().setMembershipStatus(newMembershipStatus);
                     IO.println();
-                    IO.println( foundMember.getName() +"'s medlemsstatus er nu ændret til " + newMembershipStatus);
+                    IO.println(foundMember.getName() + "'s medlemsstatus er nu ændret til " + newMembershipStatus);
                 }
                 inMenu = false;
-            } else if (swimmingClub.getMembers().isEmpty()) {
-                IO.println();
-                IO.println("Der eksisterer ingen medlemmer i svømmeklubben (endnu)");
-                IO.println();
             } else {
-                IO.println("Forkert e-mail eller adgangskode. Prøv igen.");
-            }
+                IO.println("Forkert e-mail. Prøv igen.");
             }
         }
+    }
 
     private void editCompetitionRole() {
             boolean inMenu = true;
 
             while (inMenu) {
                 String typedEmail = IO.readln("Indtast konkurrence-svømmerens / medlemmets e-mail: ");
-                Member foundMember = null;
-
-                for (Member member : swimmingClub.getMembers()) {
-                    if (typedEmail.equalsIgnoreCase(member.getEmail())) {
-                        foundMember = member;
-                        break;
-                    }
-                }
+                Member foundMember = swimmingClub.findMemberByEmail(typedEmail);
 
                 if (foundMember != null) {
                     IO.println();
