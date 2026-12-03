@@ -21,6 +21,18 @@ public class CompetitionSwimmer extends Member {
         this.swimResults = (swimResults != null) ? swimResults : new ArrayList<>();
     }
 
+    public SwimResult getBestResultForDiscipline(SwimmingDiscipline discipline) {
+        SwimResult bestResult = null;
+        for (SwimResult result : swimResults) {
+            if (result.getDiscipline() == discipline) {
+                if (bestResult == null || result.getTimeInSeconds() < bestResult.getTimeInSeconds()) {
+                    bestResult = result;
+                }
+            }
+        }
+        return bestResult;
+    }
+
     public Team getTeam() {
         if (getAge() < 18) {
             return juniorTeam;
