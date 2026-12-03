@@ -1,6 +1,8 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 
 public class SwimmingClub {
 
@@ -64,6 +66,15 @@ public class SwimmingClub {
        return membersInArrea;
     }
 
+    public Member findMemberByEmail(String email){
+        for (Member member : members) {
+            if (email.equalsIgnoreCase(member.getEmail())) {
+                return member;
+            }
+        }
+        return null;
+    }
+
 // Lægger alle medlemmers kontingent sammen og returnerer det samlede forventede beløb
     public int calculateRevenue(){
         int totalRevenue = 0;
@@ -74,6 +85,24 @@ public class SwimmingClub {
     }
     public void removeMember(Member member){
         members.remove(member);
+    }
+
+    public List<Map.Entry<CompetitionSwimmer, SwimResult>> getTop5ForDiscipline(Team team, SwimmingDiscipline discipline) {
+        List<Map.Entry<CompetitionSwimmer, SwimResult>> bestInDiscipline = new ArrayList<>();
+
+        for (Member member : members) {
+            if (member instanceof CompetitionSwimmer swimmer && swimmer.getTeam() == team) {
+                SwimResult bestResult = swimmer.getBestResultForDiscipline(discipline);
+                if (bestResult != null) {
+                    bestInDiscipline.add(Map.entry(swimmer, bestResult));
+                }
+            }
+        }
+
+        bestInDiscipline.sort(Comparator.comparingDouble(entry -> entry.getValue().getTimeInSeconds()));
+
+        int limit = Math.min(5, bestInDiscipline.size());
+        return bestInDiscipline.subList(0, limit);
     }
 
 }

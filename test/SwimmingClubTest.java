@@ -204,5 +204,49 @@ class SwimmingClubTest {
         // Assert
         assertNotSame(juniorResult, seniorResult);
     }
+  
+    @Test
+    void aMemberWithPaymentDueYesterdayGetsOnTheList() {
+        Member member1 = new Member(
+                "Peter Hansen",
+                LocalDate.of(2005, 5, 15),
+                "peter@email.dk",
+                "1234",
+                LocalDate.now(),
+                LocalDate.now().minusDays(1)
+        );
+        swimmingClub.addMember(member1);
+        assertTrue(swimmingClub.membersInArrea().contains(member1));
+    }
+  
+    @Test
+    void aMemberWithPaymentTodayDosentGetOnTheList() {
+        Member member1 = new Member(
+                "Peter Hansen",
+                LocalDate.of(2005, 5, 15),
+                "peter@email.dk",
+                "1234",
+                LocalDate.now(),
+                LocalDate.now()
+        );
+        swimmingClub.addMember(member1);
+        assertFalse(swimmingClub.membersInArrea().contains(member1));
+    }
+
+    @Test
+    void aMemberThatPayedGetsRemovedFromTheList() {
+        Member member1 = new Member(
+                "Peter Hansen",
+                LocalDate.of(2005, 5, 15),
+                "peter@email.dk",
+                "1234",
+                LocalDate.now(),
+                LocalDate.now().minusDays(1)
+        );
+        swimmingClub.addMember(member1);
+        assertTrue(swimmingClub.membersInArrea().contains(member1));
+        member1.getMembership().payMembershipFee();
+        assertFalse(swimmingClub.membersInArrea().contains(member1));
+    }
 
 }
