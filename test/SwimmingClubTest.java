@@ -6,13 +6,15 @@ import org.junit.jupiter.api.BeforeEach;
 class SwimmingClubTest {
 
     private SwimmingClub swimmingClub;
+    private Trainer juniorTrainer;
+    private Trainer seniorTrainer;
 
     @BeforeEach
     void setUp() {
-        swimmingClub = new SwimmingClub(
-                new Trainer("junior@email.dk", "1234"),
-                new Trainer("senior@email.dk", "5678")
-        );
+        juniorTrainer = new Trainer("junior@email.dk", "1234");
+        seniorTrainer = new Trainer("senior@email.dk", "5678");
+
+        swimmingClub = new SwimmingClub(juniorTrainer, seniorTrainer);
     }
 
     @Test
@@ -176,6 +178,34 @@ class SwimmingClubTest {
     }
 
     @Test
+    void juniorTeamHasJuniorTrainer() {
+        // Arrange og Act
+        Trainer result = swimmingClub.getJuniorTeam().getTrainer();
+
+        // Assert
+        assertSame(juniorTrainer, result);
+    }
+
+    @Test
+    void seniorTeamHasSeniorTrainer() {
+        // Arrange og Act
+        Trainer result = swimmingClub.getSeniorTeam().getTrainer();
+
+        // Assert
+        assertSame(seniorTrainer, result);
+    }
+
+    @Test
+    void juniorAndSeniorTeamsHaveDifferentTrainers() {
+        // Arrange og Act
+        Trainer juniorResult = swimmingClub.getJuniorTeam().getTrainer();
+        Trainer seniorResult = swimmingClub.getSeniorTeam().getTrainer();
+
+        // Assert
+        assertNotSame(juniorResult, seniorResult);
+    }
+  
+    @Test
     void aMemberWithPaymentDueYesterdayGetsOnTheList() {
         Member member1 = new Member(
                 "Peter Hansen",
@@ -188,6 +218,7 @@ class SwimmingClubTest {
         swimmingClub.addMember(member1);
         assertTrue(swimmingClub.membersInArrea().contains(member1));
     }
+  
     @Test
     void aMemberWithPaymentTodayDosentGetOnTheList() {
         Member member1 = new Member(
