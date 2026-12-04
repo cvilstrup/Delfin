@@ -95,6 +95,9 @@ public class TrainerMenu {
                 IO.println("Intet medlem fundet med e-mailen: " + typedEmail + ". Prøv igen.\n");
                 continue;
             }
+            if (!(foundMember instanceof CompetitionSwimmer swimmer)){
+                IO.println("Dette medlem er ikke konkurrencesvømmer.");
+            }
 
             if (foundMember instanceof CompetitionSwimmer swimmer) {
 
@@ -103,6 +106,8 @@ public class TrainerMenu {
                     inMenu = false;
                     continue;
                 }
+                IO.println("Registering af stævneresultat for: " + swimmer.getName());
+                String competetionName = IO.readln("Indtast stævnets navn");
 
                 ArrayList<SwimmingDiscipline> disciplines = swimmer.getDisciplines();
 
@@ -133,7 +138,13 @@ public class TrainerMenu {
 
                         chosenDiscipline = disciplines.get(choice - 1);
                     }
-
+                    int placement;
+                    while (true) {
+                        placement = Input.readChoice("Indtast placering");
+                        if (placement > 0) {
+                            break;
+                        } IO.println("Placering skal være større end 0");
+                    }
                     double time = 0;
                     boolean validTime = false;
 
@@ -151,7 +162,7 @@ public class TrainerMenu {
                             IO.println("Ugyldig tid. Indtast et tal, f.eks. 65.3 eller 65,3.");
                         }
                     }
-                    SwimResult result = new SwimResult(chosenDiscipline, time, LocalDate.now());
+                    SwimResult result = new SwimResult(competetionName, chosenDiscipline, placement ,time, LocalDate.now());
                     swimmer.addSwimResult(result);
 
                     IO.println();
@@ -232,6 +243,23 @@ public class TrainerMenu {
     }
 
     private void showCompetitionResults() {
-
+        IO.println(" Stævne Resultater ");
+        boolean anyResultFound = false;
+        for (Member member : swimmingClub.getMembers()) {
+            if (member instanceof CompetitionSwimmer swimmer && swimmer.getTeam() == loggedInTeam) {
+                ArrayList<SwimResult> results = swimmer.getSwimResults();
+                if (!results.isEmpty()) {
+                    anyResultFound = true;
+                    IO.println("Svømmer: " + swimmer.getName() + "(ID: " + swimmer.getMemberID() + ")");
+                    for (SwimResult result : results) {
+                        IO.println(" - " + result);
+                    }
+                }
+            }
+            if (!anyResultFound) {
+                IO.println("Der er ikke registeret nogen stævneresultat endnu");
+            }
+            IO.println();
+        }
     }
 }
