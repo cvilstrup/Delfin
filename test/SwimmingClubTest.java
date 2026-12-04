@@ -249,4 +249,9 @@ class SwimmingClubTest {
         assertFalse(swimmingClub.membersInArrea().contains(member1));
     }
 
+    @Test
+    void top5sorting(){
+
+    }
+
 }
