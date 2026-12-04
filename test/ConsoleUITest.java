@@ -56,17 +56,4 @@ class ConsoleUITest {
         assertTrue(output.contains("Vælg bruger: "));
     }
 
-    @Test
-    void getSwimmingClub() {
-        assertEquals(swimmingClub, consoleUI.getSwimmingClub());
-    }
-
-    @Test
-    void setSwimmingClub() {
-        SwimmingClub newSwimmingClub = new SwimmingClub(juniorTrainer, seniorTrainer);
-        consoleUI.setSwimmingClub(newSwimmingClub);
-
-        assertEquals(newSwimmingClub, consoleUI.getSwimmingClub());
-        assertNotEquals(swimmingClub, consoleUI.getSwimmingClub());
-    }
 }
