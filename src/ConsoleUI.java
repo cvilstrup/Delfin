@@ -536,11 +536,12 @@ public class ConsoleUI {
     private void showTop5Results(){
         IO.println("--- Delfinens Top 5 resultater ---");
 
-        IO.println("\n--- Delfinens Juniorhold ---");
-        printTop5ForTeam(swimmingClub.getJuniorTeam());
-
-        IO.println("\n--- Delfinens Seniorhold ---");
-        printTop5ForTeam(swimmingClub.getSeniorTeam());
+        if (loggedInTeam instanceof JuniorTeam) {
+            IO.println("\n--- Delfinens Juniorhold ---");
+        } else {
+            IO.println("\n--- Delfinens Seniorhold ---");
+        }
+        printTop5ForTeam(loggedInTeam);
 
         IO.println();
     }
