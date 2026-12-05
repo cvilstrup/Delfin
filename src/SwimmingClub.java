@@ -87,12 +87,13 @@ public class SwimmingClub {
         members.remove(member);
     }
 
-    public List<Map.Entry<CompetitionSwimmer, SwimResult>> getTop5ForDiscipline(Team team, SwimmingDiscipline discipline) {
-        List<Map.Entry<CompetitionSwimmer, SwimResult>> bestInDiscipline = new ArrayList<>();
+    // Top 5 udtages på baggrund af svømmernes bedste træningstid i disciplinen
+    public List<Map.Entry<CompetitionSwimmer, TrainingResult>> getTop5ForDiscipline(Team team, SwimmingDiscipline discipline) {
+        List<Map.Entry<CompetitionSwimmer, TrainingResult>> bestInDiscipline = new ArrayList<>();
 
         for (Member member : members) {
             if (member instanceof CompetitionSwimmer swimmer && swimmer.getTeam() == team) {
-                SwimResult bestResult = swimmer.getBestResultForDiscipline(discipline);
+                TrainingResult bestResult = swimmer.getBestTrainingResult(discipline);
                 if (bestResult != null) {
                     bestInDiscipline.add(Map.entry(swimmer, bestResult));
                 }
