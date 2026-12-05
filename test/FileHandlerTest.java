@@ -21,7 +21,8 @@ class FileHandlerTest {
     void setup(){
         fileHandler = new FileHandler(
                 tempDir.resolve("members.csv").toString(),
-                tempDir.resolve("swimresults.csv").toString());
+                tempDir.resolve("trainingresults.csv").toString(),
+                tempDir.resolve("competitionresults.csv").toString());
         swimmingClub = new SwimmingClub(
                 new Trainer("junior@email.dk", "1234"),
                 new Trainer("senior@email.dk", "5678")
@@ -74,7 +75,8 @@ class FileHandlerTest {
         );
         swimmer.addDiscipline(SwimmingDiscipline.CRAWL);
         swimmer.addDiscipline(SwimmingDiscipline.BUTTERFLY);
-        swimmer.addSwimResult(new SwimResult(SwimmingDiscipline.CRAWL, 62.5, LocalDate.of(2026, 11, 20)));
+        swimmer.registerTrainingResult(new TrainingResult(SwimmingDiscipline.CRAWL, 61.0, LocalDate.of(2026, 11, 15)));
+        swimmer.addCompetitionResult(new CompetitionResult("DM Odense", SwimmingDiscipline.CRAWL, 3, 62.5, LocalDate.of(2026, 11, 20)));
 
         swimmingClub.addMember(swimmer);
         fileHandler.saveAll(swimmingClub);
@@ -94,11 +96,34 @@ class FileHandlerTest {
         assertTrue(loadedSwimmer.getDisciplines().contains(SwimmingDiscipline.CRAWL));
         assertTrue(loadedSwimmer.getDisciplines().contains(SwimmingDiscipline.BUTTERFLY));
 
-        assertEquals(1, loadedSwimmer.getSwimResults().size());
-        SwimResult result = loadedSwimmer.getSwimResults().get(0);
+        TrainingResult training = loadedSwimmer.getBestTrainingResult(SwimmingDiscipline.CRAWL);
+        assertNotNull(training);
+        assertEquals(61.0, training.getTimeInSeconds());
+        assertEquals(LocalDate.of(2026, 11, 15), training.getDate());
+
+        assertEquals(1, loadedSwimmer.getCompetitionResults().size());
+        CompetitionResult result = loadedSwimmer.getCompetitionResults().get(0);
+        assertEquals("DM Odense", result.getCompetitionName());
         assertEquals(SwimmingDiscipline.CRAWL, result.getDiscipline());
+        assertEquals(3, result.getPlacement());
         assertEquals(62.5, result.getTimeInSeconds());
         assertEquals(LocalDate.of(2026, 11, 20), result.getDate());
+    }
+
+    @Test
+    void onlyBestTrainingTimeIsLoadedWhenFileHasSeveral() throws IOException {
+        Files.writeString(tempDir.resolve("members.csv"), """
+          COMPETITION_SWIMMER;1;Anna Jensen;2010-03-01;anna@email.dk;5678;ACTIVE;2026-01-01;2026-12-31;CRAWL
+          """);
+        Files.writeString(tempDir.resolve("trainingresults.csv"), """
+          1;CRAWL;64.82;2026-09-12
+          1;CRAWL;63.95;2026-10-20
+          """);
+        fileHandler.loadAll(swimmingClub);
+
+        CompetitionSwimmer swimmer = (CompetitionSwimmer) swimmingClub.getMember(1);
+        assertEquals(1, swimmer.getBestTrainingResults().size());
+        assertEquals(63.95, swimmer.getBestTrainingResult(SwimmingDiscipline.CRAWL).getTimeInSeconds());
     }
 
     @Test
