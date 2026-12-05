@@ -2,7 +2,6 @@
 
 (Christoffer, Anton , Mathias Q & Noah H)
 
-\
 
 
 |                  |                                                         |
@@ -13,19 +12,16 @@
 | Mathias Q        | mathiasmq, <https://github.com/mathiasmq>               |
 | Noah             | MarshmallowClaws, <https://github.com/MarshmallowClaws> |
 
-/
 
 **URL til Delfin Scrumboard**
 
 <https://github.com/users/cvilstrup/projects/2>
 
-/
 
 **URL til Delfin Repo**
 
 <https://github.com/cvilstrup/Delfin>
 
-/
 
 **Hvordan startes programmet**
 
