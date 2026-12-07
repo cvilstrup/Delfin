@@ -2,8 +2,6 @@ package ui;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.Locale;
 import model.CompetitionSwimmer;
 import model.Member;
@@ -112,20 +110,22 @@ public class MemberMenu {
         IO.println();
 
         if (foundMember instanceof CompetitionSwimmer swimmer) {
-            ArrayList<SwimResult> sortedResults = new ArrayList<>(swimmer.getSwimResults());
+            IO.println("Svømmer: " + swimmer.getName() + " (ID: " + swimmer.getMemberID() + ")");
 
-            if (!sortedResults.isEmpty()) {
-                sortedResults.sort(Comparator.comparing(SwimResult::getTimeInSeconds));
+            IO.println("\nBedste træningstider:");
+            if (swimmer.getBestTrainingResults().isEmpty()) {
+                IO.println(" Du har ingen registrerede træningstider (endnu).");
+            }
+            for (TrainingResult result : swimmer.getBestTrainingResults()) {
+                IO.println(" - " + result);
+            }
 
-                IO.println("Svømmer: " + swimmer.getName() + " (ID: " + swimmer.getMemberID() + ")");
-
-                int rank = 1;
-                for (SwimResult result : sortedResults) {
-                    IO.println(" " + rank + ". " + result);
-                    rank++;
-                }
-            } else {
-                IO.println("Du har ingen registrerede træningsresultater (endnu).");
+            IO.println("\nStævneresultater:");
+            if (swimmer.getCompetitionResults().isEmpty()) {
+                IO.println(" Du har ingen registrerede stævneresultater (endnu).");
+            }
+            for (CompetitionResult result : swimmer.getCompetitionResults()) {
+                IO.println(" - " + result);
             }
         } else {
             IO.println("Du er ikke registreret som konkurrencesvømmer.");
