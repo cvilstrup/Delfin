@@ -5,7 +5,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import model.CompetitionSwimmer;
 import model.Member;
-import model.SwimResult;
+import model.CompetitionResult;
+import model.TrainingResult;
 import model.SwimmingClub;
 
 public class MemberMenu {

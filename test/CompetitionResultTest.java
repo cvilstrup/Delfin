@@ -1,3 +1,5 @@
+import model.CompetitionResult;
+import model.SwimmingDiscipline;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

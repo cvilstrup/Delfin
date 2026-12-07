@@ -3,7 +3,6 @@ package ui;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import model.Chairman;
 import model.CompetitionSwimmer;
 import model.JuniorTeam;
@@ -228,7 +227,6 @@ public class ChairmanMenu {
                                 foundMember.getMembership().getRenewalDate(),
                                 foundMember.getMembership().getMemberPaymentDue(),
                                 foundMember.getMembership().getMembershipStatus(),
-                                new ArrayList<>(),
                                 swimmingClub.getJuniorTeam(),
                                 swimmingClub.getSeniorTeam()
                         );

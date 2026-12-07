@@ -3,7 +3,8 @@ package datasource;
 import model.CompetitionSwimmer;
 import model.Member;
 import model.MembershipStatus;
-import model.SwimResult;
+import model.CompetitionResult;
+import model.TrainingResult;
 import model.SwimmingClub;
 import model.SwimmingDiscipline;
 
