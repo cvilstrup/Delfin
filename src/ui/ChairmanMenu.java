@@ -4,6 +4,14 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import model.Chairman;
+import model.CompetitionSwimmer;
+import model.JuniorTeam;
+import model.Member;
+import model.MembershipStatus;
+import model.SeniorTeam;
+import model.SwimmingClub;
+import model.SwimmingDiscipline;
 
 public class ChairmanMenu {
 

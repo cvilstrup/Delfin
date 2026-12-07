@@ -1,6 +1,11 @@
 package datasource;
 
 import model.CompetitionSwimmer;
+import model.Member;
+import model.MembershipStatus;
+import model.SwimResult;
+import model.SwimmingClub;
+import model.SwimmingDiscipline;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
