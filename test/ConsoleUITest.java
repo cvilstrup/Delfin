@@ -1,3 +1,8 @@
+import model.Chairman;
+import model.SwimmingClub;
+import model.Trainer;
+import model.Treasurer;
+import ui.ConsoleUI;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

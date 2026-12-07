@@ -1,3 +1,13 @@
+package datasource;
+
+import model.CompetitionSwimmer;
+import model.Member;
+import model.MembershipStatus;
+import model.CompetitionResult;
+import model.TrainingResult;
+import model.SwimmingClub;
+import model.SwimmingDiscipline;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;

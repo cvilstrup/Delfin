@@ -1,3 +1,10 @@
+import model.CompetitionSwimmer;
+import model.Member;
+import model.MembershipStatus;
+import model.SwimmingClub;
+import model.SwimmingDiscipline;
+import model.Trainer;
+import model.TrainingResult;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;

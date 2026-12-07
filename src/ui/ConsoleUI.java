@@ -1,3 +1,10 @@
+package ui;
+
+import model.Chairman;
+import model.SwimmingClub;
+import model.Trainer;
+import model.Treasurer;
+
 public class ConsoleUI {
 
     private ChairmanMenu chairmanMenu;

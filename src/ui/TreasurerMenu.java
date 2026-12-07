@@ -1,3 +1,9 @@
+package ui;
+
+import model.Member;
+import model.SwimmingClub;
+import model.Treasurer;
+
 public class TreasurerMenu {
 
     private Treasurer treasurer;

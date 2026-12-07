@@ -1,3 +1,5 @@
+package model;
+
 import java.time.LocalDate;
 
 // Fælles for træningstider og stævneresultater; et resultat er altid den ene af de to

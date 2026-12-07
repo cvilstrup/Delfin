@@ -1,9 +1,19 @@
+package ui;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import model.CompetitionSwimmer;
+import model.Member;
+import model.CompetitionResult;
+import model.TrainingResult;
+import model.SwimmingClub;
+import model.SwimmingDiscipline;
+import model.Team;
+import model.Trainer;
 
 public class TrainerMenu {
 
