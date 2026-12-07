@@ -325,6 +325,7 @@ class SwimmingClubTest {
         List<Map.Entry<CompetitionSwimmer, TrainingResult>> result = swimmingClub.getTop5ForDiscipline(
                 swimmingClub.getSeniorTeam(), SwimmingDiscipline.CRAWL);
 
+        // getKey() returnerer svømmeren.
         assertSame(bo, result.get(0).getKey());
         assertSame(erik, result.get(1).getKey());
         assertSame(anna, result.get(2).getKey());
@@ -348,6 +349,44 @@ class SwimmingClubTest {
         List<Map.Entry<CompetitionSwimmer, TrainingResult>> result = swimmingClub.getTop5ForDiscipline(
                 swimmingClub.getSeniorTeam(), SwimmingDiscipline.CRAWL);
 
+        assertEquals(2, result.size());
+        assertSame(anna, result.get(0).getKey());
+    }
 
+    @Test
+    void juniorsAndSeniorsDosentGetsMixed(){
+        CompetitionSwimmer juniorAnna = new CompetitionSwimmer("Junior Anna", LocalDate.now().minusYears(12),
+                "junior.anna@mail.dk", "", LocalDate.now(), LocalDate.now(),
+                swimmingClub.getJuniorTeam(), swimmingClub.getSeniorTeam());
+        CompetitionSwimmer juniorBo = new CompetitionSwimmer("Junior Bo", LocalDate.now().minusYears(15),
+                "junior.bo@mail.dk", "", LocalDate.now(), LocalDate.now(),
+                swimmingClub.getJuniorTeam(), swimmingClub.getSeniorTeam());
+        CompetitionSwimmer seniorAnna = new CompetitionSwimmer("Senior Anna", LocalDate.now().minusYears(25),
+                "senior.anna@mail.dk", "", LocalDate.now(), LocalDate.now(),
+                swimmingClub.getJuniorTeam(), swimmingClub.getSeniorTeam());
+        CompetitionSwimmer seniorBo = new CompetitionSwimmer("Senior Bo", LocalDate.now().minusYears(30),
+                "senior.bo@mail.dk", "", LocalDate.now(), LocalDate.now(),
+                swimmingClub.getJuniorTeam(), swimmingClub.getSeniorTeam());
+
+        juniorAnna.registerTrainingResult(new TrainingResult(SwimmingDiscipline.CRAWL, 50.0, LocalDate.now()));
+        juniorBo.registerTrainingResult(new TrainingResult(SwimmingDiscipline.CRAWL, 55.0, LocalDate.now()));
+        seniorAnna.registerTrainingResult(new TrainingResult(SwimmingDiscipline.CRAWL, 60.0, LocalDate.now()));
+        seniorBo.registerTrainingResult(new TrainingResult(SwimmingDiscipline.CRAWL, 65.0, LocalDate.now()));
+
+        swimmingClub.addMember(juniorAnna);
+        swimmingClub.addMember(juniorBo);
+        swimmingClub.addMember(seniorAnna);
+        swimmingClub.addMember(seniorBo);
+
+        List<Map.Entry<CompetitionSwimmer, TrainingResult>> juniorResults = swimmingClub.getTop5ForDiscipline(
+                swimmingClub.getJuniorTeam(), SwimmingDiscipline.CRAWL);
+        List<Map.Entry<CompetitionSwimmer, TrainingResult>> seniorResults = swimmingClub.getTop5ForDiscipline(
+                swimmingClub.getSeniorTeam(), SwimmingDiscipline.CRAWL);
+
+        assertFalse(juniorResults.stream().anyMatch(entry -> entry.getKey() == seniorAnna));
+        assertFalse(juniorResults.stream().anyMatch(entry -> entry.getKey() == seniorBo));
+
+        assertFalse(seniorResults.stream().anyMatch(entry -> entry.getKey() == juniorAnna));
+        assertFalse(seniorResults.stream().anyMatch(entry -> entry.getKey() == juniorBo));
     }
 }
