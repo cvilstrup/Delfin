@@ -1,3 +1,13 @@
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.Properties;
+import datasource.FileHandler;
+import model.Chairman;
+import model.SwimmingClub;
+import model.Trainer;
+import model.Treasurer;
+import ui.ConsoleUI;
+
 void main() {
 
 // Indlæser loginoplysninger fra .env-filen, så de ikke står i koden
@@ -21,7 +31,7 @@ void main() {
     SwimmingClub swimmingClub = new SwimmingClub(juniorTrainer, seniorTrainer);
 
 
-// Her opretter vi ConsoleUI og giver den adgang til biblioteket
+// Her opretter vi UI.ConsoleUI og giver den adgang til biblioteket
     ConsoleUI consoleUI = new ConsoleUI(swimmingClub, chairman, treasurer, juniorTrainer, seniorTrainer);
 
 // Henter gemte medlemmer og svømmeresultater fra filerne

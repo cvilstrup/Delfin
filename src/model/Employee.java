@@ -1,3 +1,5 @@
+package model;
+
 public abstract class Employee {
     private final String name;
     private final String email;

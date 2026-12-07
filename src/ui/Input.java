@@ -1,3 +1,5 @@
+package ui;
+
 public class Input {
     public static int readChoice(String prompt) {
         while (true) {

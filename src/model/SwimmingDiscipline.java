@@ -1,3 +1,5 @@
+package model;
+
 public enum SwimmingDiscipline {
         BUTTERFLY("Butterfly"),
         CRAWL("Crawl"),

@@ -1,3 +1,5 @@
+package ui;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -13,7 +15,7 @@ public class ChairmanMenu {
         this.swimmingClub = swimmingClub;
     }
 
-    // Denne metode kaldes fra ConsoleUI: chairmanMenu.start();
+    // Denne metode kaldes fra UI.ConsoleUI: chairmanMenu.start();
     public void start() {
         String typedEmail = IO.readln("Indtast din e-mail: ");
         String typedPassword = IO.readln("Indtast din adgangskode: ");

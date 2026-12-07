@@ -1,3 +1,5 @@
+package model;
+
 public abstract class Team {
     private String name;
     private Trainer trainer;

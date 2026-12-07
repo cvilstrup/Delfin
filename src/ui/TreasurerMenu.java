@@ -1,3 +1,5 @@
+package ui;
+
 public class TreasurerMenu {
 
     private Treasurer treasurer;
